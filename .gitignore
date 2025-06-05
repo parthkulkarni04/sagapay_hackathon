@@ -1,0 +1,8 @@
+**/target/
+**/.classpath
+**/.project
+**/.settings/
+lombok.jar
+.DS_Store
+*.iml
+.idea/

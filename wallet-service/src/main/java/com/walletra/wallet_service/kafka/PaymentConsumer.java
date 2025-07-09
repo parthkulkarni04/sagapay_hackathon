@@ -5,6 +5,8 @@ import java.util.UUID;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.walletra.events.PaymentFailureEvent;
 import com.walletra.events.PaymentSuccessEvent;
@@ -12,6 +14,8 @@ import com.walletra.wallet_service.services.WalletService;
 
 @Component
 public class PaymentConsumer {
+
+	private static final Logger log = LoggerFactory.getLogger(PaymentConsumer.class);
 	
 	private final KafkaTemplate<String, Object> kafkaTemplate;
 	private final WalletService walletService;
@@ -35,6 +39,7 @@ public class PaymentConsumer {
 			groupId =  "wallet-service"
 			)
 	public void handlePaymentFailure(PaymentFailureEvent paymentFailureEvent) {
+		log.warn("Processing payment failure for saga compensation: transactionId={}", paymentFailureEvent.getTransactionId());
 		walletService.handlePaymentFailure(paymentFailureEvent);
 	}
 

@@ -363,7 +363,7 @@ Before running this application, ensure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/rishabhrawat05/microservice-fintech.git
+git clone https://github.com/parthkulkarni04/sagapay_hackathon.git
 cd microservice-fintech
 ```
 
@@ -494,25 +494,3 @@ microservice-fintech/
     ├── otel-collector-config.yaml
     └── tempo-config.yaml
 ```
-
-## Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/your-feature`
-3. Commit your changes: `git commit -m 'Add some feature'`
-4. Push to the branch: `git push origin feature/your-feature`
-5. Open a Pull Request
-
-
-## Contact
-
-For questions or support, please open an issue in the GitHub repository.
-
-## Acknowledgments
-
-- Spring Boot team for excellent microservices framework
-- Apache Kafka for robust event streaming
-- Grafana Labs for observability tools
-- Netflix for Eureka service discovery
